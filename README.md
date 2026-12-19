@@ -1,39 +1,26 @@
-# Full-stack developer · Node.js, React & PHP
+# Full-stack portfolio · @fernando-bravox
 
-I build web applications for education and operations. My work ranges from recording attendance across different user roles to keeping a wallet balance in sync with a paid invoice.
+I build software for schools and operations teams, from student payments to equipment maintenance.
 
-**Core stack** · JavaScript, React, Next.js, Node.js, PHP, HTML, CSS, PostgreSQL, MySQL and Firebase
+**Node.js · Next.js · React · PHP · JavaScript · PostgreSQL · MySQL · Firebase**
 
-## Featured work
+## Seven projects
+
+[Payments & operations demo](https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/Portfolio.html) · [Workshop demo](https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/operations/Operations.html) · [API tests](https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/test.py)
+
+<table>
+<tr><td width="50%" valign="top"><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/wallet.js"><img alt="Pico preview" width="100%" src="https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/public/Pico.jpg"></a><h3><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/wallet.js">Pico · School wallet</a></h3><p>Post debits, track balances and reject overdrafts.</p><p><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/wallet.js">Code</a> · <a href="https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/Portfolio.html">Download demo</a></p></td><td width="50%" valign="top"><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/billing.js"><img alt="Folio preview" width="100%" src="https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/public/Folio.jpg"></a><h3><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/billing.js">Folio · Tuition billing</a></h3><p>Issue invoices and prevent duplicate payments.</p><p><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/billing.js">Code</a> · <a href="https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/Portfolio.html">Download demo</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/settlement.js"><img alt="Tally preview" width="100%" src="https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/public/Tally.jpg"></a><h3><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/settlement.js">Tally · Payment reconciliation</a></h3><p>Identify missing, duplicate and mismatched transactions.</p><p><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/settlement.js">Code</a> · <a href="https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/Portfolio.html">Download demo</a></p></td><td width="50%" valign="top"><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/incidents.js"><img alt="Relay preview" width="100%" src="https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/public/Relay.jpg"></a><h3><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/incidents.js">Relay · Incident response</a></h3><p>Prioritize alerts and record investigation and resolution notes.</p><p><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/incidents.js">Code</a> · <a href="https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/Portfolio.html">Download demo</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/fleet.js"><img alt="Axle preview" width="100%" src="https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/public/Axle.jpg"></a><h3><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/fleet.js">Axle · Fleet inspections</a></h3><p>Review vehicle checks and place incomplete inspections on hold.</p><p><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/projects/fleet.js">Code</a> · <a href="https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/Portfolio.html">Download demo</a></p></td><td width="50%" valign="top"><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/src/procurement.php"><img alt="Supply preview" width="100%" src="https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/operations/Supply.jpg"></a><h3><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/src/procurement.php">Supply · Procurement</a></h3><p>Create a purchase order in the same transaction as the approval.</p><p><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/src/procurement.php">Code</a> · <a href="https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/operations/Operations.html">Download demo</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/src/maintenance.php"><img alt="Shift preview" width="100%" src="https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/operations/Shift.jpg"></a><h3><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/src/maintenance.php">Shift · Maintenance</a></h3><p>Track repairs and detect conflicting updates with Firebase ETags.</p><p><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/src/maintenance.php">Code</a> · <a href="https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/operations/Operations.html">Download demo</a></p></td><td width="50%" valign="top"><h3>Try a payment</h3><p>Open the downloaded payments demo in a desktop browser. In Folio, pay the $52 science lab invoice. Check the new balance in Pico. In Tally, add <code>4105,5200</code> to match the payment.</p><p><a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/PROJECTS.md">Engineering notes</a> · <a href="https://github.com/fernando-bravox/fernando-bravox/blob/main/tests/portfolio.mjs">Tests</a></p></td></tr>
+</table>
+
+The downloadable demos use fictional records and local browser storage. The server editions use [Next.js with PostgreSQL](https://github.com/fernando-bravox/fernando-bravox/blob/main/PROJECTS.md) and [PHP with MySQL or the Firebase emulator](https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/README.md).
+
+## More work
 
 | Project | What to explore |
 | --- | --- |
-| [School payments](https://github.com/fernando-bravox/fernando-bravox/tree/main/projects) | Follow a student payment from invoice to ledger to reconciliation. [See the transaction code](https://github.com/fernando-bravox/fernando-bravox/blob/main/app/store.js) |
 | [AsistPoch](https://github.com/fernando-bravox/AsistPoch) | Explore an attendance system with a [React client](https://github.com/fernando-bravox/AsistPoch/tree/main/client) and a [Node.js and Express API](https://github.com/fernando-bravox/AsistPoch/tree/main/server) for student, teacher and administrator workflows. |
 | [ForumApp](https://github.com/fernando-bravox/-Vue_Foro_B_Socketio_Mongodb) | Compare a Vue client using Socket.IO with the [Angular version](https://github.com/fernando-bravox/-Angular_Foro_B_Socketio_Mongodb). |
 | [StudyUTPL](https://github.com/fernando-bravox/StudyUTPLv2) | Explore a mobile study project built with React Native and Expo. |
-
-## Workshop operations
-
-| [Supply · Purchasing](https://github.com/fernando-bravox/fernando-bravox/tree/main/operations#supply) | [Shift · Maintenance](https://github.com/fernando-bravox/fernando-bravox/tree/main/operations#shift) |
-| --- | --- |
-| [![Supply](https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/operations/Supply.jpg)](https://github.com/fernando-bravox/fernando-bravox/tree/main/operations#supply) | [![Shift](https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/operations/Shift.jpg)](https://github.com/fernando-bravox/fernando-bravox/tree/main/operations#shift) |
-| Approve a requisition and generate a purchase order in one MySQL transaction. | Record diagnoses and repairs with conflict checks through the Firebase Realtime Database emulator. |
-
-[Download both demos](https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/operations/Operations.html) · [PHP API](https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/public/api.php) · [Integration tests](https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/test.py)
-
-## Payments and operations portfolio
-
-[Download the offline demo](https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/Portfolio.html) · [Run the full-stack app](https://github.com/fernando-bravox/fernando-bravox/blob/main/PROJECTS.md#run-locally) · [Read the tests](https://github.com/fernando-bravox/fernando-bravox/blob/main/tests/portfolio.mjs)
-
-![Five interactive projects for payments, incident response and fleet inspection](https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/public/Home.jpg)
-
-**Try it in one minute.** Open the downloaded file in a desktop browser. In Folio, pay the $52 science lab invoice at Oak Academy. Check the new $441.50 balance in Pico. In Tally, add `4105,5200` on a new line and compare the records.
-
-The demos use fictional data. The offline edition saves changes in your browser. The Next.js edition uses a Node.js API and PostgreSQL.
-
-### How does the demo prevent double payments?
-
-Two browser tabs might submit the same invoice at once. The [storage layer](https://github.com/fernando-bravox/fernando-bravox/blob/main/app/store.js) locks the workspace row and checks its version. The first request commits the debit and marks the invoice paid together. The second request sees a stale version and fails without another debit. The [concurrency test](https://github.com/fernando-bravox/fernando-bravox/blob/main/tests/portfolio.mjs) checks the final balance.
-
-[View all five projects, screenshots and engineering notes →](https://github.com/fernando-bravox/fernando-bravox/blob/main/PROJECTS.md)
