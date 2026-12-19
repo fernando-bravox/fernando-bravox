@@ -1,8 +1,8 @@
-# Full-stack developer · Node.js & React
+# Full-stack developer · Node.js, React & PHP
 
 I build web applications for education and operations. My work ranges from recording attendance across different user roles to keeping a wallet balance in sync with a paid invoice.
 
-**Core stack** · JavaScript, React, Next.js, Node.js, Express, PostgreSQL and MySQL
+**Core stack** · JavaScript, React, Next.js, Node.js, PHP, HTML, CSS, PostgreSQL, MySQL and Firebase
 
 ## Featured work
 
@@ -13,7 +13,16 @@ I build web applications for education and operations. My work ranges from recor
 | [ForumApp](https://github.com/fernando-bravox/-Vue_Foro_B_Socketio_Mongodb) | Compare a Vue client using Socket.IO with the [Angular version](https://github.com/fernando-bravox/-Angular_Foro_B_Socketio_Mongodb). |
 | [StudyUTPL](https://github.com/fernando-bravox/StudyUTPLv2) | Explore a mobile study project built with React Native and Expo. |
 
-## Interactive portfolio
+## Workshop operations
+
+| [Supply · Purchasing](https://github.com/fernando-bravox/fernando-bravox/tree/main/operations#supply) | [Shift · Maintenance](https://github.com/fernando-bravox/fernando-bravox/tree/main/operations#shift) |
+| --- | --- |
+| [![Supply](https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/operations/Supply.jpg)](https://github.com/fernando-bravox/fernando-bravox/tree/main/operations#supply) | [![Shift](https://raw.githubusercontent.com/fernando-bravox/fernando-bravox/main/operations/Shift.jpg)](https://github.com/fernando-bravox/fernando-bravox/tree/main/operations#shift) |
+| Approve a requisition and generate a purchase order in one MySQL transaction. | Record diagnoses and repairs with conflict checks through the Firebase Realtime Database emulator. |
+
+[Download both demos](https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/operations/Operations.html) · [PHP API](https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/public/api.php) · [Integration tests](https://github.com/fernando-bravox/fernando-bravox/blob/main/operations/test.py)
+
+## Payments and operations portfolio
 
 [Download the offline demo](https://github.com/fernando-bravox/fernando-bravox/raw/refs/heads/main/Portfolio.html) · [Run the full-stack app](https://github.com/fernando-bravox/fernando-bravox/blob/main/PROJECTS.md#run-locally) · [Read the tests](https://github.com/fernando-bravox/fernando-bravox/blob/main/tests/portfolio.mjs)
 
