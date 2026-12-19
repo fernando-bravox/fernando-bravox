@@ -1,4 +1,5 @@
 "use client";
+import { LanguageProvider, Languages, useLocale } from "./locale.jsx";
 import React, { useState, useEffect } from "react";
 import {
   ArrowUpRight,
@@ -49,10 +50,11 @@ const apps = [
     "#ffda6e",
   ],
 ];
-const money = (n) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
-    n / 100,
-  );
+const formatAmount = (n, lang) =>
+  new Intl.NumberFormat(lang === "es" ? "es-EC" : "en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(n / 100);
 const sum = (rows) => rows.reduce((t, b) => t + b.amount, 0);
 const sample = "4101,3250\n4102,7500\n4104,1000";
 function Art({ i }) {
@@ -127,9 +129,11 @@ function Art({ i }) {
   );
 }
 function Home() {
+  const { t, lang } = useLocale();
   return (
     <>
       <header>
+        <Languages />
         <b>
           <CodeXml /> fernando-bravox
         </b>
@@ -138,13 +142,19 @@ function Home() {
         </a>
       </header>
       <section>
-        <small>FULL-STACK DEVELOPER &nbsp; / &nbsp; SELECTED WORK</small>
+        <small>
+          {lang === "es"
+            ? "DESARROLLO FULL STACK / PROYECTOS"
+            : "FULL-STACK DEVELOPER / SELECTED WORK"}
+        </small>
         <h1>
-          Payments &amp; operations<span>.</span>
+          {lang === "es" ? "Pagos y operaciones" : "Payments & operations"}
+          <span>.</span>
         </h1>
         <p>
-          Five interactive projects built with React, Next.js, Node.js and
-          PostgreSQL.
+          {lang === "es"
+            ? "Cinco proyectos interactivos con React, Next.js, Node.js y PostgreSQL."
+            : "Five interactive projects built with React, Next.js, Node.js and PostgreSQL."}
         </p>
       </section>
       <div className="grid">
@@ -164,8 +174,8 @@ function Home() {
                 {name}
               </h2>
             </div>
-            <h3>{title}</h3>
-            <p>{desc}</p>
+            <h3>{t(title)}</h3>
+            <p>{t(desc)}</p>
           </a>
         ))}
       </div>
@@ -173,29 +183,31 @@ function Home() {
   );
 }
 function Summary({ i, title, value, caption }) {
+  const { t, lang } = useLocale();
   return (
     <div className="hero">
       <Art i={i} />
-      <small>{title}</small>
+      <small>{t(title)}</small>
       <strong>{value}</strong>
-      {caption}
+      {t(caption)}
     </div>
   );
 }
 function Fields({ invoice = false }) {
+  const { t, lang } = useLocale();
   return (
     <>
       <label>
-        {invoice ? "Fee description" : "Memo"}
+        {t(invoice ? "Fee description" : "Memo")}
         <input
           name="label"
-          placeholder={invoice ? "Music class" : "Lunch"}
+          placeholder={t(invoice ? "Music class" : "Lunch")}
           required
           maxLength="70"
         />
       </label>
       <label>
-        Amount in USD
+        {t("Amount in USD")}
         <input
           type="number"
           name="amount"
@@ -210,33 +222,37 @@ function Fields({ invoice = false }) {
   );
 }
 function WalletView({ s, send }) {
+  const { t, lang } = useLocale();
+  const money = (n) => formatAmount(n, lang);
   return (
     <div className="split">
       <div>
         <Summary
           i={0}
-          title="AVAILABLE CREDIT"
+          title={t("AVAILABLE CREDIT")}
           value={money(s.balance)}
-          caption="Student account  •  0084"
+          caption={t("Student account  •  0084")}
         />
         <form onSubmit={send("move")}>
-          <h3>New transaction</h3>
-          <select aria-label="Transaction type" name="direction">
-            <option>Spend</option>
-            <option>Add credit</option>
+          <h3>{t("New transaction")}</h3>
+          <select aria-label={t("Transaction type")} name="direction">
+            <option value="Spend">{t("Spend")}</option>
+            <option value="Add credit">{t("Add credit")}</option>
           </select>
           <Fields />
-          <button>Post transaction</button>
+          <button>{t("Post transaction")}</button>
         </form>
       </div>
       <article>
-        <h3>Account activity</h3>
+        <h3>{t("Account activity")}</h3>
         {s.entries.map((e, k) => (
           <div key={k} className="row">
             <i>{e.delta > 0 ? <ArrowDownLeft /> : <ArrowUpRight />}</i>
             <div>
-              {e.label}
-              <p>Balance {money(e.balance)}</p>
+              {t(e.label)}
+              <p>
+                {t("Balance")} {money(e.balance)}
+              </p>
             </div>
             <b>{money(e.delta)}</b>
           </div>
@@ -246,37 +262,50 @@ function WalletView({ s, send }) {
   );
 }
 function Bills({ s, send, act }) {
+  const { t, lang } = useLocale();
+  const money = (n) => formatAmount(n, lang);
   const due = s.bills.filter((b) => !b.paid);
   return (
     <div className="split">
       <div>
         <Summary
           i={1}
-          title="OUTSTANDING"
+          title={t("OUTSTANDING")}
           value={money(sum(due))}
-          caption={due.length + " open invoices"}
+          caption={
+            due.length +
+            (lang === "es"
+              ? due.length === 1
+                ? " factura pendiente"
+                : " facturas pendientes"
+              : due.length === 1
+                ? " open invoice"
+                : " open invoices")
+          }
         />
         <form onSubmit={send("issue")}>
-          <h3>Create invoice</h3>
+          <h3>{t("Create invoice")}</h3>
           <Fields invoice />
-          <button>Issue invoice</button>
+          <button>{t("Issue invoice")}</button>
         </form>
       </div>
       <article>
-        <h3>Invoices</h3>
-        <p>Available in Pico · {money(s.balance)}</p>
+        <h3>{t("Invoices")}</h3>
+        <p>
+          {t("Available in Pico")} · {money(s.balance)}
+        </p>
         {s.bills.map((b) => (
           <div className="row" key={b.id}>
             <div>
-              {b.label}
+              {t(b.label)}
               <p>INV-{b.id}</p>
             </div>
             <b>{money(b.amount)}</b>
             {b.paid ? (
-              <em>Paid</em>
+              <em>{t("Paid")}</em>
             ) : (
               <button onClick={() => act({ type: "pay", id: b.id })}>
-                Pay
+                {t("Pay")}
               </button>
             )}
           </div>
@@ -286,38 +315,46 @@ function Bills({ s, send, act }) {
   );
 }
 function Match({ s, send }) {
+  const { t, lang } = useLocale();
+  const money = (n) => formatAmount(n, lang);
   const count = s.report.filter((r) => r.status !== "Matched").length;
   return (
     <div className="split">
       <div>
         <Summary
           i={2}
-          title="LAST COMPARISON"
-          value={count + " flagged"}
-          caption={s.report.length + " references reviewed"}
+          title={t("LAST COMPARISON")}
+          value={count + (lang === "es" ? " alertas" : " flagged")}
+          caption={
+            s.report.length +
+            (lang === "es" ? " referencias revisadas" : " references reviewed")
+          }
         />
         <form onSubmit={send("match")}>
-          <h3>Gateway export</h3>
+          <h3>{t("Gateway export")}</h3>
           <label>
-            Invoice ID, cents · one per line
+            {t("Invoice ID, cents \u00b7 one per line")}
             <textarea name="text" rows="5" defaultValue={sample} required />
           </label>
-          <button>Compare records</button>
+          <button>{t("Compare records")}</button>
         </form>
       </div>
       <article>
-        <h3>Settlement report</h3>
-        <p>Run again after a payment to update this snapshot.</p>
+        <h3>{t("Settlement report")}</h3>
+        <p>{t("Run again after a payment to update this snapshot.")}</p>
         {s.report.map((r) => (
           <div key={r.id} className="row">
             <div>
               INV-{r.id}
               <p>
-                Paid {r.expected == null ? "—" : money(r.expected)} · Feed{" "}
+                {lang === "es" ? "Pagado" : "Paid"}{" "}
+                {r.expected == null ? "—" : money(r.expected)} · {t("Feed")}{" "}
                 {r.values.map(money).join(" + ") || "—"}
               </p>
             </div>
-            <em className={r.status === "Matched" ? "" : "warn"}>{r.status}</em>
+            <em className={r.status === "Matched" ? "" : "warn"}>
+              {t(r.status)}
+            </em>
           </div>
         ))}
       </article>
@@ -325,27 +362,28 @@ function Match({ s, send }) {
   );
 }
 function Incidents({ s, send }) {
+  const { t, lang } = useLocale();
   return (
     <>
       <form className="bar" onSubmit={send("alert")}>
-        <select name="level" aria-label="Priority">
+        <select name="level" aria-label={t("Priority")}>
           <option>P1</option>
           <option>P2</option>
           <option>P3</option>
         </select>
         <input
           name="label"
-          aria-label="Incident"
-          placeholder="Describe the failure"
+          aria-label={t("Incident")}
+          placeholder={t("Describe the failure")}
           required
           maxLength="70"
         />
-        <button>Log incident</button>
+        <button>{t("Log incident")}</button>
       </form>
       <div className="board">
         {["Reported", "Investigating", "Resolved"].map((title, stage) => (
           <div key={title}>
-            <h3>{title}</h3>
+            <h3>{t(title)}</h3>
             {s.issues
               .filter((x) => x.stage === stage)
               .sort((a, b) => a.level.localeCompare(b.level))
@@ -354,29 +392,31 @@ function Incidents({ s, send }) {
                   <small>
                     {x.level} / INC-00{x.id}
                   </small>
-                  <h3>{x.label}</h3>
+                  <h3>{t(x.label)}</h3>
                   {x.history.map((v, j) => (
                     <p key={j}>
-                      {j + 1} · {v}
+                      {j + 1} · {t(v)}
                     </p>
                   ))}
                   {stage < 2 && (
                     <form onSubmit={send("advance", { id: x.id, stage })}>
                       <input
                         name="label"
-                        aria-label="Incident note"
-                        placeholder={
-                          stage ? "Resolution note" : "First finding"
-                        }
+                        aria-label={t("Incident note")}
+                        placeholder={t(
+                          stage ? "Resolution note" : "First finding",
+                        )}
                         required
                         maxLength="70"
                       />
-                      <button>{stage ? "Resolve" : "Investigate"}</button>
+                      <button>{t(stage ? "Resolve" : "Investigate")}</button>
                     </form>
                   )}
                 </article>
               ))}
-            {!s.issues.some((x) => x.stage === stage) && <p>No incidents</p>}
+            {!s.issues.some((x) => x.stage === stage) && (
+              <p>{t("No incidents")}</p>
+            )}
           </div>
         ))}
       </div>
@@ -384,6 +424,7 @@ function Incidents({ s, send }) {
   );
 }
 function Fleet({ s, send }) {
+  const { t, lang } = useLocale();
   const [id, set] = useState(0),
     unit = s.units[id],
     checks = ["Brakes", "Lights", "Tires"];
@@ -392,13 +433,13 @@ function Fleet({ s, send }) {
       <div>
         <Summary
           i={4}
-          title="CLEARED FOR DISPATCH"
+          title={t("CLEARED FOR DISPATCH")}
           value={
             s.units.filter((u) => u.history[0]?.result === "Ready").length +
             " / " +
             s.units.length
           }
-          caption="Fleet readiness"
+          caption={t("Fleet readiness")}
         />
         <article>
           {s.units.map((u) => (
@@ -407,43 +448,49 @@ function Fleet({ s, send }) {
               key={u.id}
               onClick={() => set(u.id)}
             >
-              {u.label}
-              <span>{u.history[0]?.result || "Pending"}</span>
+              {t(u.label)}
+              <span>{t(u.history[0]?.result || "Pending")}</span>
             </button>
           ))}
         </article>
       </div>
       <article>
-        <h3>{unit.label} · Inspection</h3>
+        <h3>
+          {t(unit.label)} · {t("Inspection")}
+        </h3>
         <p>
-          Check each passing item. Any unchecked item places the vehicle on
-          hold.
+          {t(
+            "Check each passing item. Any unchecked item places the vehicle on hold.",
+          )}
         </p>
         <form key={id} onSubmit={send("inspect", { id })}>
           {checks.map((v, j) => (
             <label className="row" key={v}>
               <input type="checkbox" name={"check" + j} />
-              {v}
+              {t(v)}
             </label>
           ))}
-          <button>Save inspection</button>
+          <button>{t("Save inspection")}</button>
         </form>
-        <h3>Inspection history</h3>
+        <h3>{t("Inspection history")}</h3>
         {unit.history.map((e, k) => (
           <div className="row" key={k}>
-            {e.result}{" "}
+            {t(e.result)}{" "}
             <p>
-              {checks.filter((_, j) => !e.checks[j]).join(", ") ||
-                "All checks passed"}
+              {checks
+                .filter((_, j) => !e.checks[j])
+                .map(t)
+                .join(", ") || t("All checks passed")}
             </p>
           </div>
         ))}
-        {!unit.history.length && <p>No inspections yet</p>}
+        {!unit.history.length && <p>{t("No inspections yet")}</p>}
       </article>
     </div>
   );
 }
 function Workspace({ i, school, setSchool, offline }) {
+  const { t, lang } = useLocale();
   const [s, set] = useState(null),
     [busy, lock] = useState(false),
     [msg, note] = useState("");
@@ -503,11 +550,12 @@ function Workspace({ i, school, setSchool, offline }) {
   return (
     <div style={{ "--accent": color }}>
       <header>
+        <Languages />
         <a href="#">
-          <ArrowLeft /> All projects
+          <ArrowLeft /> {t("All projects")}
         </a>
         <select
-          aria-label="Demo school"
+          aria-label={t("Demo school")}
           disabled={busy}
           value={school}
           onChange={(e) => setSchool(e.target.value)}
@@ -521,7 +569,7 @@ function Workspace({ i, school, setSchool, offline }) {
           <Icon />
           {name}
         </h2>
-        <small>{title.toUpperCase()}</small>
+        <small>{t(title).toUpperCase()}</small>
       </div>
       <nav>
         {apps.map(([n], j) => (
@@ -531,9 +579,9 @@ function Workspace({ i, school, setSchool, offline }) {
         ))}
       </nav>
       <div role="status">
-        {busy ? "Syncing…" : msg || "Sandbox · fictional data"}
+        {t(busy ? "Syncing…" : msg || "Sandbox · fictional data")}
         {msg && msg !== "Saved successfully" && (
-          <button onClick={() => act()}>Refresh</button>
+          <button onClick={() => act()}>{t("Refresh")}</button>
         )}
       </div>
       <fieldset disabled={busy}>
@@ -542,7 +590,15 @@ function Workspace({ i, school, setSchool, offline }) {
     </div>
   );
 }
-export default function Page({ offline = false }) {
+export default function Page(props) {
+  return (
+    <LanguageProvider>
+      <Screen {...props} />
+    </LanguageProvider>
+  );
+}
+function Screen({ offline = false }) {
+  const { t, lang } = useLocale();
   const [i, choose] = useState(-1),
     [school, setSchool] = useState("oak");
   useEffect(() => {
@@ -563,9 +619,11 @@ export default function Page({ offline = false }) {
       )}
       <footer>
         fernando-bravox &nbsp; / &nbsp;{" "}
-        {offline
-          ? "Offline edition · stored in this browser"
-          : "Full-stack edition · demo environment"}
+        {t(
+          offline
+            ? "Offline edition · stored in this browser"
+            : "Full-stack edition · demo environment",
+        )}
       </footer>
     </main>
   );

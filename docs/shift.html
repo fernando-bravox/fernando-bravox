@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shift • Operations</title>
+  <style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px Arial,
+    sans-serif;
+  --bg: #f2f4f8;
+  --panel: white;
+  --ink: #182440;
+  --dim: #53637b;
+  --edge: #dfe4ef;
+  --accent: #434bc3;
+  --contrast: white;
+}
+.shift {
+  --bg: #111c21;
+  --panel: #1c2c33;
+  --ink: #eff8f7;
+  --dim: #aac1c9;
+  --edge: #30454f;
+  --accent: #69e4be;
+  --contrast: #102c2a;
+}
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--edge);
+}
+main,
+header > div {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+header > div,
+section,
+nav,
+.bars {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header > div,
+section {
+  justify-content: space-between;
+}
+header > div {
+  height: 72px;
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: -0.8px;
+}
+a {
+  padding: 10px 16px;
+  text-decoration: none;
+  color: var(--dim);
+  font-weight: bold;
+}
+.supply a:first-child,
+.shift a:last-child,
+.muted {
+  background: var(--bg);
+  color: var(--accent);
+  border-radius: 9px;
+}
+main > section:first-child {
+  margin: 40px 0 26px;
+}
+small,
+footer {
+  display: block;
+  font: 12px monospace;
+  letter-spacing: 0.35px;
+  color: var(--dim);
+}
+#overline {
+  color: var(--accent);
+  font-weight: bold;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -0.055em;
+  margin-top: 8px;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--panel);
+  color: inherit;
+  padding: 12px 16px;
+}
+button {
+  background: var(--accent);
+  color: var(--contrast);
+  cursor: pointer;
+  border: 0;
+  font-weight: bold;
+  font-size: 14px;
+}
+button:hover {
+  filter: brightness(0.92);
+}
+#metrics,
+.shift #records {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+article {
+  padding: 22px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+#metrics article:first-child {
+  background: var(--accent);
+  color: var(--contrast);
+  border: 0;
+}
+#metrics article:first-child small {
+  color: inherit;
+}
+strong {
+  font-size: 34px;
+  letter-spacing: -1.4px;
+  display: block;
+  margin: 12px 0 20px;
+}
+.bars {
+  gap: 4px;
+}
+.bars i {
+  background: currentColor;
+  height: 5px;
+  border-radius: 5px;
+}
+.filters {
+  margin: 26px 0 16px;
+}
+.filters input {
+  margin-right: auto;
+  min-width: 0;
+}
+.line {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2fr 1fr 1fr 110px;
+  margin-bottom: 8px;
+  gap: 14px;
+  padding: 17px 22px;
+}
+.line div:last-child {
+  text-align: right;
+}
+.line small:last-child,
+h3 {
+  margin-top: 6px;
+}
+h3 {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+}
+em {
+  font: 600 12px Arial;
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 7px;
+}
+.c0 {
+  background: #fff0ce;
+  color: #85490c;
+}
+.c1 {
+  background: #cff4df;
+  color: #145b47;
+}
+.c2 {
+  background: #fbe1e1;
+  color: #903133;
+}
+.shift .c0 {
+  background: #613c31;
+  color: #ffd0b4;
+}
+.shift .c2 {
+  background: #354a63;
+  color: #d3e5ff;
+}
+.lane article {
+  margin-top: 12px;
+}
+.lane small {
+  margin: 22px 0 8px;
+}
+.lane button {
+  margin-top: 22px;
+  width: 100%;
+}
+p {
+  color: var(--dim);
+  line-height: 1.5;
+  margin: 12px 0;
+}
+dialog {
+  background: var(--panel);
+  color: var(--ink);
+  width: min(420px, 95vw);
+  border: 0;
+  border-radius: 18px;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #0a162a85;
+}
+label {
+  display: block;
+  margin: 18px 0;
+}
+label > * {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+}
+#save {
+  width: 100%;
+}
+footer {
+  margin: 35px 0;
+}
+@media (max-width: 700px) {
+  header small {
+    display: none;
+  }
+  nav {
+    gap: 0;
+  }
+  a {
+    padding: 10px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  main > section:first-child {
+    align-items: start;
+    flex-direction: column;
+    margin: 22px 0;
+  }
+  #metrics,
+  .shift #records {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #metrics article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+  }
+  strong {
+    font-size: 24px;
+    margin: 0;
+  }
+  .bars {
+    display: none;
+  }
+  .filters {
+    flex-wrap: wrap;
+  }
+  .filters input {
+    width: 100%;
+  }
+  .line {
+    grid-template-columns: 1.4fr 1fr;
+    padding: 16px;
+  }
+  .line div:nth-child(2) {
+    text-align: right;
+  }
+}
+.langs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid #65716a;
+  padding: 3px;
+  border-radius: 12px;
+}
+.langs button {
+  min-width: 36px;
+  min-height: 32px;
+  padding: 4px 7px;
+  color: inherit;
+  background: transparent;
+  font: 600 13px Arial;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+}
+.langs button[aria-pressed="true"] {
+  color: #101918;
+  background: var(--accent, #cbfb79);
+}
+.langs button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (max-width: 620px) {
+  header {
+    height: auto !important;
+    min-height: 76px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 8px;
+  }
+  header select {
+    max-width: 44%;
+    padding: 9px 4px !important;
+    font-size: 13px;
+  }
+  header a {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .hero strong {
+    font-size: 34px;
+  }
+  .hero small {
+    letter-spacing: 0;
+  }
+  .heading {
+    flex-wrap: wrap;
+  }
+  nav {
+    flex-wrap: wrap;
+  }
+  .bar button {
+    white-space: normal;
+  }
+}
+
+.langs button[aria-pressed="true"] {
+  color: var(--contrast);
+}
+header > div {
+  flex-wrap: wrap;
+  height: auto;
+  padding: 14px 0;
+  gap: 8px;
+}
+.filters {
+  flex-wrap: wrap;
+}
+.line {
+  grid-template-columns: minmax(0, 2fr) 1fr 1fr auto;
+}
+.line > div {
+  min-width: 0;
+}
+@media (max-width: 790px) {
+  header .brand {
+    display: none;
+  }
+  .line {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters button {
+    padding: 10px;
+  }
+  .filters input {
+    order: -1;
+    width: 100%;
+  }
+  header a {
+    padding: 7px;
+  }
+  .langs {
+    gap: 1px;
+  }
+  .langs button {
+    padding: 4px;
+  }
+  .filters select {
+    max-width: 100%;
+  }
+}
+@media print {
+  button,
+  header,
+  .filters {
+    display: none !important;
+  }
+  article {
+    break-inside: avoid;
+  }
+  body {
+    --ink: black;
+    --bg: white;
+    --panel: white;
+    --dim: black;
+  }
+}
+</style>
+  <header>
+    <div>
+      <b class="brand">◩ &nbsp; Operations</b>
+      <nav>
+        <a href="https://fernando-bravox.github.io/fernando-bravox/"
+          >Portfolio ↗</a
+        >
+      </nav>
+      <div class="langs">
+        <button lang="en" aria-label="English">EN</button
+        ><button lang="es" aria-label="Español">ES</button>
+      </div>
+      <small id="mode">LOCAL DEMO</small>
+    </div>
+  </header>
+  <main>
+    <section>
+      <div>
+        <small id="overline"></small>
+        <h1></h1>
+      </div>
+      <button id="new"></button>
+    </section>
+    <div id="metrics"></div>
+    <section class="filters">
+      <button id="export" class="muted"></button
+      ><button id="print" class="muted"></button>
+      <input
+        type="search"
+        placeholder="Search records"
+        aria-label="Search records"
+      /><select id="status" aria-label="Filter status"></select
+      ><button class="muted" id="refresh">↻ Refresh</button>
+    </section>
+    <p role="status"></p>
+    <div id="records"></div>
+    <footer>Operations portfolio &nbsp; / &nbsp; Fictional records</footer>
+  </main>
+  <dialog>
+    <form>
+      <section>
+        <h2></h2>
+        <button type="button" class="muted" aria-label="Close">×</button>
+      </section>
+      <div id="fields"></div>
+      <p role="alert"></p>
+      <button id="save">Save</button>
+    </form>
+  </dialog>
+  <script>const es = {
+  Workshop: "Taller",
+  Logistics: "Logística",
+  Facilities: "Instalaciones",
+  Pending: "Pendiente",
+  Approved: "Aprobada",
+  Declined: "Rechazada",
+  Open: "Abierta",
+  "In progress": "En curso",
+  Closed: "Cerrada",
+  High: "Alta",
+  Low: "Baja",
+  Normal: "Normal",
+  "Pending review": "Por revisar",
+  "Requested value": "Valor solicitado",
+  "Committed spend": "Gasto comprometido",
+  "Open tickets": "Órdenes abiertas",
+  "Hydraulic seals": "Sellos hidráulicos",
+  "Filter cartridges": "Cartuchos de filtro",
+  "Ratchet straps": "Correas de sujeción",
+  "Copper cable": "Cable de cobre",
+  "Bearing kit": "Kit de rodamientos",
+  "Replace bearing": "Cambiar rodamiento",
+  "Inspect coolant lines": "Revisar líneas de refrigerante",
+  "Check shaft alignment": "Verificar alineación del eje",
+  "Replace oil filter": "Cambiar filtro de aceite",
+  "Filter replaced and tested": "Filtro cambiado y probado",
+  "Inspection started": "Inspección iniciada",
+  Review: "Revisar",
+  "Close order": "Cerrar orden",
+  "Start work": "Iniciar trabajo",
+  "No orders": "Sin órdenes",
+  "No requests found": "No se encontraron solicitudes",
+  "New requisition": "Nueva requisición",
+  "New work order": "Nueva orden de trabajo",
+  "Initial assessment": "Diagnóstico inicial",
+  "Resolution note": "Nota de cierre",
+  Decision: "Decisión",
+  Item: "Artículo",
+  Department: "Área",
+  Quantity: "Cantidad",
+  "Unit price (USD)": "Precio unitario (USD)",
+  Task: "Tarea",
+  Asset: "Equipo",
+  Priority: "Prioridad",
+  "Pump 04": "Bomba 04",
+  "Truck 17": "Camión 17",
+  "Generator 02": "Generador 02",
+  OFFLINE: "LOCAL",
+  "FIREBASE EMULATOR": "EMULADOR DE FIREBASE",
+  "SUPPLY   /   PROCUREMENT": "SUPPLY   /   COMPRAS",
+  "SHIFT   /   MAINTENANCE": "SHIFT   /   MANTENIMIENTO",
+  "Purchase requests": "Requisiciones",
+  "Work orders": "Órdenes de trabajo",
+  "+ New request": "+ Nueva solicitud",
+  "+ New order": "+ Nueva orden",
+  All: "Todos",
+  "Search records": "Buscar registros",
+  "Filter status": "Filtrar por estado",
+  "↻ Refresh": "↻ Actualizar",
+  Save: "Guardar",
+  Close: "Cerrar",
+  Operations: "Operaciones",
+  "Record changed. Refresh and retry.":
+    "El registro cambió. Actualiza y vuelve a intentar.",
+  "Invalid order.": "Orden no válida.",
+  "Order changed or closed.": "La orden cambió o está cerrada.",
+  "Request already processed or missing.":
+    "La solicitud ya se procesó o no existe.",
+  "Check database setup and retry.": "Verifica la conexión a la base de datos.",
+  "Use a description of 1–80 bytes.": "Usa una descripción de 1 a 80 bytes.",
+  "Order changed. Refresh and try again.":
+    "La orden cambió. Actualiza e inténtalo de nuevo.",
+  "Export CSV": "Exportar CSV",
+  Print: "Imprimir",
+  Status: "Estado",
+  History: "Historial",
+  Amount: "Total",
+  "Purchase order": "Orden de compra",
+};
+let lang = "en";
+function readLanguage() {
+  try {
+    return localStorage.getItem("bravo.lang") === "es" ? "es" : "en";
+  } catch {
+    return "en";
+  }
+}
+const t = (v) => (lang === "es" && Object.hasOwn(es, v) ? es[v] : v);
+const $ = (q) => document.querySelector(q);
+const usd = (c) =>
+  new Intl.NumberFormat(lang === "es" ? "es-EC" : "en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(c / 100);
+const safe = (v) =>
+  String(v)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+const states = {
+  supply: ["Pending", "Approved", "Declined"],
+  shift: ["Open", "In progress", "Closed"],
+};
+let app,
+  rows = [],
+  selected,
+  sequence = 0;
+const offline = true;
+const sample = {
+  supply: [
+    ["Hydraulic seals", "Workshop", 8, 2650, "Pending"],
+    ["Filter cartridges", "Facilities", 12, 4250, "Approved"],
+    ["Ratchet straps", "Logistics", 24, 1825, "Pending"],
+    ["Copper cable", "Facilities", 4, 23500, "Declined"],
+    ["Bearing kit", "Workshop", 6, 11900, "Approved"],
+  ],
+  shift: [
+    ["Replace bearing", "Motor 08", "High", "Open"],
+    ["Inspect coolant lines", "Truck 17", "Normal", "Open"],
+    ["Check shaft alignment", "Pump 04", "High", "In progress"],
+    ["Replace oil filter", "Generator 02", "Low", "Closed"],
+  ],
+};
+function local(cmd) {
+  const key = "operations-v1-" + app;
+  const data =
+    JSON.parse(localStorage.getItem(key)) ||
+    sample[app].map(([title, a, b, c, d], i) =>
+      d
+        ? {
+            id: 5 - i,
+            title,
+            area: a,
+            qty: b,
+            cents: c,
+            status: d,
+            po: d === "Approved" ? 5 - i : null,
+            amount: b * c,
+          }
+        : {
+            id: 4 - i,
+            title,
+            asset: a,
+            priority: b,
+            status: c,
+            history:
+              c === "Open"
+                ? []
+                : [
+                    {
+                      note:
+                        c === "Closed"
+                          ? "Filter replaced and tested"
+                          : "Inspection started",
+                    },
+                  ],
+          },
+    );
+  if (cmd) {
+    const row = data.find((x) => x.id === cmd.id);
+    if (cmd.action === "create")
+      data.unshift({ ...cmd, status: states[app][0], id: data.length + 1 });
+    else if (app === "supply" && row?.status === "Pending") {
+      row.status = cmd.action;
+      if (cmd.action === "Approved") {
+        row.po = row.id;
+        row.amount = row.qty * row.cents;
+      }
+    } else if (
+      app === "shift" &&
+      row?.status === cmd.from &&
+      row.status !== "Closed"
+    ) {
+      row.status = row.status === "Open" ? "In progress" : "Closed";
+      (row.history ??= []).push({ note: cmd.title });
+    } else throw Error("Record changed. Refresh and retry.");
+  }
+  localStorage.setItem(key, JSON.stringify(data));
+  return data;
+}
+async function sync(cmd) {
+  const ticket = ++sequence;
+  const message = $(cmd && $("dialog").open ? "[role=alert]" : "[role=status]");
+  message.textContent = "";
+  try {
+    let data;
+    if (offline) data = local(cmd);
+    else {
+      const res = await fetch(
+        "api.php?app=" + app,
+        cmd
+          ? {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(cmd),
+            }
+          : {},
+      );
+      data = await res.json();
+      if (!res.ok) throw Error(data.error);
+    }
+    if (ticket !== sequence) return;
+    rows = data;
+    if (cmd) {
+      $("dialog").close();
+      $("input[type=search]").value = "";
+      $("#status").value = "All";
+    }
+    render();
+  } catch (err) {
+    if (ticket === sequence) message.textContent = t(err.message);
+  }
+}
+function render() {
+  const supply = app === "supply";
+  const grouped = states[app].map((stage) =>
+    rows.filter((r) => r.status === stage),
+  );
+  const total = (group) => usd(group.reduce((n, r) => n + r.qty * r.cents, 0));
+  const metrics = supply
+    ? [
+        ["Pending review", grouped[0].length],
+        ["Requested value", total(grouped[0])],
+        ["Committed spend", total(grouped[1])],
+      ]
+    : [
+        ["Open tickets", grouped[0].length],
+        ["In progress", grouped[1].length],
+        ["Closed", grouped[2].length],
+      ];
+  $("#metrics").innerHTML = metrics
+    .map(
+      ([name, v], i) =>
+        `<article><small>${t(name)}</small><strong>${v}</strong><div class="bars">${states[app].map((s, j) => `<i style="width:${100 * (grouped[j].length / (rows.length || 1))}%;opacity:${i === j ? 1 : 0.25}"></i>`).join("")}</div></article>`,
+    )
+    .join("");
+  const filter = $("#status").value,
+    q = $("input[type=search]").value.toLowerCase().trim();
+  const visible = rows.filter(
+    (r) =>
+      (filter === "All" || r.status === filter) &&
+      [r.title, r.area, r.asset, r.priority, r.id, r.po ? "PO-" + r.po : ""]
+        .map((v) => t(v))
+        .join(" ")
+        .toLowerCase()
+        .includes(q),
+  );
+  visibleRows = visible;
+  const action = (r, label, kind = "") =>
+    `<button data-index="${rows.indexOf(r)}" class="${kind}">${t(label)}</button>`;
+  const badge = (name, color) => `<em class="c${color}">${safe(t(name))}</em>`;
+  const list = $("#records");
+  if (supply) {
+    list.innerHTML =
+      visible
+        .map(
+          (r) =>
+            `<article class="line"><div><small>REQ-${r.id} · ${safe(t(r.area))}</small><h3>${safe(t(r.title))}</h3></div><div><b>${usd(r.qty * r.cents)}</b><small>${r.qty} × ${usd(r.cents)}</small></div><div>${badge(r.status, states.supply.indexOf(r.status))}</div><div>${r.status === "Pending" ? action(r, "Review") : r.po ? "PO-" + r.po : "—"}</div></article>`,
+        )
+        .join("") || "<article>" + t("No requests found") + "</article>";
+  } else {
+    list.innerHTML = states.shift
+      .map((stage, i) => {
+        const cards = visible.filter((r) => r.status === stage);
+        return `<div class="lane"><h3>${t(stage)} · ${cards.length}</h3>${cards.map((r) => `<article>${badge(r.priority, ["High", "Low", "Normal"].indexOf(r.priority))}<small>${safe(t(r.asset))}</small><h3>${safe(t(r.title))}</h3>${(r.history || []).map((h) => "<p>" + safe(t(h.note)) + "</p>").join("")}${i < 2 ? action(r, i ? "Close order" : "Start work", "muted") : ""}</article>`).join("") || "<p>" + t("No orders") + "</p>"}</div>`;
+      })
+      .join("");
+  }
+}
+function openForm(row) {
+  selected = row;
+  const supply = app === "supply";
+  $("h2").textContent = t(
+    row ? row.title : supply ? "New requisition" : "New work order",
+  );
+  const options = (name, label, items) =>
+    `<label>${t(label)}<select name="${name}">${items.map((x) => `<option value="${x}">${t(x)}</option>`).join("")}</select></label>`;
+  const title = (label) =>
+    `<label>${t(label)}<input name="title" required maxlength="80" pattern=".*\\S.*"></label>`;
+  $("#fields").innerHTML = row
+    ? supply
+      ? `<p>${row.qty} × ${usd(row.cents)} · ${usd(row.qty * row.cents)}</p>` +
+        options("action", "Decision", ["Approved", "Declined"])
+      : title(row.status === "Open" ? "Initial assessment" : "Resolution note")
+    : supply
+      ? title("Item") +
+        options("area", "Department", ["Workshop", "Logistics", "Facilities"]) +
+        "<label>" +
+        t("Quantity") +
+        '<input name="qty" required type="number" min="1" max="1000" value="1"></label><label>' +
+        t("Unit price (USD)") +
+        '<input name="price" required type="number" min=".01" max="100000" step=".01"></label>'
+      : title("Task") +
+        options("asset", "Asset", [
+          "Pump 04",
+          "Truck 17",
+          "Motor 08",
+          "Generator 02",
+        ]) +
+        options("priority", "Priority", ["Normal", "High", "Low"]);
+  $("[role=alert]").textContent = "";
+  $("dialog").showModal();
+}
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  if (data.qty) {
+    data.qty = Number(data.qty);
+    data.cents = Math.round(Number(data.price) * 100);
+    delete data.price;
+  }
+  $("#save").disabled = true;
+  try {
+    await sync(
+      selected
+        ? { action: "advance", id: selected.id, from: selected.status, ...data }
+        : { action: "create", ...data },
+    );
+  } finally {
+    $("#save").disabled = false;
+  }
+};
+$("#records").onclick = (e) => {
+  if (e.target.dataset.index !== undefined)
+    openForm(rows[e.target.dataset.index]);
+};
+$("#new").onclick = () => openForm(null);
+$("dialog button").onclick = () => $("dialog").close();
+$("#refresh").onclick = () => sync();
+$("input[type=search]").oninput = render;
+$("#status").onchange = render;
+let visibleRows = [];
+function localize() {
+  const supply = app === "supply";
+  lang = readLanguage();
+  document.documentElement.lang = lang;
+  document
+    .querySelectorAll(".langs button")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.lang === lang)));
+  const status = $("#status").value || "All";
+  $("#mode").textContent = offline
+    ? "OFFLINE"
+    : supply
+      ? "MYSQL API"
+      : "FIREBASE EMULATOR";
+  $("#overline").textContent = supply
+    ? "SUPPLY   /   PROCUREMENT"
+    : "SHIFT   /   MAINTENANCE";
+  $("h1").textContent = supply ? "Purchase requests" : "Work orders";
+  $("#new").textContent = supply ? "+ New request" : "+ New order";
+  $("#status").innerHTML = ["All", ...states[app]]
+    .map((x) => `<option value="${x}">${t(x)}</option>`)
+    .join("");
+
+  for (const q of ["#mode", "#overline", "h1", "#new"])
+    $(q).textContent = t($(q).textContent);
+  document.querySelector("nav a").textContent=lang==="es"?"Portafolio ↗":"Portfolio ↗";
+  document.title = (supply ? "Supply" : "Shift") + " · " + $("h1").textContent;
+  $("#status").value = status;
+  $("#status").setAttribute("aria-label", t("Filter status"));
+  const search = $("input[type=search]");
+  search.placeholder = t("Search records");
+  search.setAttribute("aria-label", search.placeholder);
+  $(".brand").textContent = "◩ " + t("Operations");
+  $("#refresh").textContent = t("↻ Refresh");
+  $("#save").textContent = t("Save");
+  $("dialog button").setAttribute("aria-label", t("Close"));
+  $("footer").textContent =
+    lang === "es"
+      ? "Operaciones · Datos ficticios"
+      : "Operations · Fictional records";
+  $("#export").textContent = t("Export CSV");
+  $("#print").textContent = t("Print");
+  $("[role=status]").textContent = "";
+}
+document.querySelectorAll(".langs button").forEach(
+  (b) =>
+    (b.onclick = () => {
+      try {
+        localStorage.setItem("bravo.lang", b.lang);
+      } catch {}
+      localize();
+      render();
+    }),
+);
+window.addEventListener("pageshow", () => {
+  localize();
+  render();
+});
+$("#print").onclick = () => window.print();
+$("#export").onclick = () => {
+  const supply = app === "supply";
+  const headers = supply
+    ? [
+        "ID",
+        "Item",
+        "Department",
+        "Quantity",
+        "Unit price (USD)",
+        "Amount",
+        "Status",
+        "Purchase order",
+      ]
+    : ["ID", "Task", "Asset", "Priority", "Status", "History"];
+  const data = visibleRows.map((r) =>
+    supply
+      ? [
+          r.id,
+          t(r.title),
+          t(r.area),
+          r.qty,
+          r.cents / 100,
+          (r.qty * r.cents) / 100,
+          t(r.status),
+          r.po || "",
+        ]
+      : [
+          r.id,
+          t(r.title),
+          t(r.asset),
+          t(r.priority),
+          t(r.status),
+          (r.history || []).map((h) => t(h.note)).join(" / "),
+        ],
+  );
+  const cell = (v) => {
+    let x = String(v);
+    if (/^\s*[+=@-]/.test(x)) x = "'" + x;
+    return '"' + x.replaceAll('"', '""') + '"';
+  };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob(
+      [
+        "\ufeff" +
+          [headers.map(t), ...data]
+            .map((row) => row.map(cell).join(","))
+            .join("\r\n"),
+      ],
+      { type: "text/csv;charset=utf-8" },
+    ),
+  );
+  a.download = app + ".csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+function route() {
+  $("dialog").close();
+  app = "shift";
+  document.body.className = app;
+  const supply = app === "supply";
+  localize();
+  $("input[type=search]").value = "";
+  rows = [];
+  render();
+  sync();
+}
+
+route();
+</script>
+</html>
