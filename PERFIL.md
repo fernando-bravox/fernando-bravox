@@ -8,7 +8,7 @@ Desarrollo aplicaciones para instituciones educativas y equipos de operaciones. 
 
 ## [Abrir el portafolio interactivo ↗](https://fernando-bravox.github.io/fernando-bravox/)
 
-Cada proyecto tiene su propio repositorio. Las aplicaciones usan datos de ejemplo en tu navegador. Puedes cambiar de idioma con EN y ES.
+Cada aplicación permite crear una cuenta en este navegador o entrar como invitado. Para ejecutarla con cuentas en servidor y una base SQLite propia, descarga su repositorio, descomprime el ZIP y ejecuta `node platform/server.mjs` con Node.js 24.
 
 <table>
 <tr><td width="50%" valign="top"><a href="https://fernando-bravox.github.io/fernando-bravox/folio.html"><img width="100%" alt="Folio" src="https://raw.githubusercontent.com/fernando-bravox/folio-tuition-billing/main/preview.jpg"></a><h3>Folio · Facturación escolar</h3><p>Crea borradores, emite facturas y aplica el saldo escolar sin duplicar cobros.</p><p><sub>Next.js · Node.js · PostgreSQL</sub></p><p><a href="https://fernando-bravox.github.io/fernando-bravox/folio.html">Abrir aplicación ↗</a> · <a href="https://github.com/fernando-bravox/folio-tuition-billing">Repositorio</a></p></td>

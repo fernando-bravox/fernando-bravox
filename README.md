@@ -8,7 +8,7 @@ I build software for schools and operations teams, from student payments to purc
 
 ## [Explore the interactive portfolio ↗](https://fernando-bravox.github.io/fernando-bravox/)
 
-Each project has its own repository. The applications use sample data in your browser. Choose EN or ES to switch languages.
+Open any project with a device account or as a guest. To run it with server accounts and its own SQLite database, download the repository ZIP, extract it and run `node platform/server.mjs` with Node.js 24.
 
 <table>
 <tr><td width="50%" valign="top"><a href="https://fernando-bravox.github.io/fernando-bravox/folio.html"><img width="100%" alt="Folio" src="https://raw.githubusercontent.com/fernando-bravox/folio-tuition-billing/main/preview.jpg"></a><h3>Folio · Tuition billing</h3><p>Draft and issue school invoices, apply credit and track outstanding fees without charging twice.</p><p><sub>Next.js · Node.js · PostgreSQL</sub></p><p><a href="https://fernando-bravox.github.io/fernando-bravox/folio.html">Open application ↗</a> · <a href="https://github.com/fernando-bravox/folio-tuition-billing">Repository</a></p></td>

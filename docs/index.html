@@ -192,6 +192,7 @@
         padding-bottom: 20px;
       }
       .links {
+        flex-wrap:wrap;gap:12px;
         font-weight: bold;
         font-size: 14px;
         border-top: 1px solid #323c36;
@@ -494,12 +495,12 @@
               (p.group === "campus" ? "showcase/" : "") +
               "preview.jpg?v=3";
             const title = t(p.en, p.es);
-            return `<article style="--accent:${p.color}"><a class="shot" href="${p.key}.html" aria-label="${t("Open", "Abrir")} ${p.name}"><img src="${img}" alt="${p.name} · ${title}"></a><div class="body"><small>${String(projects.indexOf(p) + 1).padStart(2, "0")} / ${title.toUpperCase()}</small><h2>${p.name}</h2><p>${t(p.desc, p.des)}</p><div class="tech">${t(p.stack, p.stack.replace("Firebase emulator", "Emulador de Firebase"))}</div><div class="links"><a class="launch" href="${p.key}.html">${t("Open application", "Abrir aplicación")} ↗</a><a href="${repo}">${t("Source code", "Ver código")} ↗</a></div></div></article>`;
+            return `<article style="--accent:${p.color}"><a class="shot" href="${p.key}.html" aria-label="${t("Open", "Abrir")} ${p.name}"><img src="${img}" alt="${p.name} · ${title}"></a><div class="body"><small>${String(projects.indexOf(p) + 1).padStart(2, "0")} / ${title.toUpperCase()}</small><h2>${p.name}</h2><p>${t(p.desc, p.des)}</p><div class="tech">${t(p.stack, p.stack.replace("Firebase emulator", "Emulador de Firebase"))}</div><div class="links"><a class="launch" href="${p.key}.html">${t("Open application", "Abrir aplicación")} ↗</a><a href="${repo}">${t("Source code", "Ver código")} ↗</a><a href="${repo}/archive/refs/heads/main.zip" aria-label="${t("Download","Descargar")} ${p.name} ZIP">ZIP ↓</a></div></div></article>`;
           })
           .join("");
         $("footer p").textContent = t(
-          "The applications use sample data stored in your browser. The repositories include source code and setup instructions.",
-          "Las aplicaciones guardan datos de ejemplo en tu navegador. Cada repositorio incluye el código y las instrucciones para ejecutarlo.",
+          "Open an application to use a device account or explore as a guest. To run the server with SQLite, download its ZIP, extract it and run node platform/server.mjs from the project folder using Node.js 24.",
+          "Puedes crear una cuenta local en el navegador o entrar como invitado. Para usar el servidor con SQLite, descarga el ZIP, descomprímelo y ejecuta node platform/server.mjs en la carpeta del proyecto con Node.js 24.",
         );
       }
       function restore() {
