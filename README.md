@@ -2,13 +2,13 @@
 
 [English](https://github.com/fernando-bravox/fernando-bravox/blob/main/README.md) · [Español](https://github.com/fernando-bravox/fernando-bravox/blob/main/PERFIL.md)
 
-I build software for schools and operations teams, from student payments to purchasing and equipment maintenance.
+I started building apps at university to keep track of classes and assignments. Today I work on both sides of the screen, from the forms a team uses to the APIs and databases behind them.
 
 **Node.js · Next.js · React · PHP · JavaScript · PostgreSQL · MySQL · Firebase**
 
 ## [Explore the interactive portfolio ↗](https://fernando-bravox.github.io/fernando-bravox/)
 
-Open any project with a device account or as a guest. To run it with server accounts and its own SQLite database, download the repository ZIP, extract it and run `node platform/server.mjs` with Node.js 24.
+For a look at my work, start with [**Folio**](https://fernando-bravox.github.io/fernando-bravox/folio.html) for school billing or [**Axle**](https://fernando-bravox.github.io/fernando-bravox/axle.html) for fleet inspections.
 
 <table>
 <tr><td width="50%" valign="top"><a href="https://fernando-bravox.github.io/fernando-bravox/folio.html"><img width="100%" alt="Folio" src="https://raw.githubusercontent.com/fernando-bravox/folio-tuition-billing/main/preview.jpg?v=4"></a><h3>Folio · Tuition billing</h3><p>Issue tuition invoices, review receipts and split outstanding balances into monthly installments.</p><p><sub>Next.js · Node.js · PostgreSQL</sub></p><p><a href="https://fernando-bravox.github.io/fernando-bravox/folio.html">Open application ↗</a> · <a href="https://github.com/fernando-bravox/folio-tuition-billing">Repository</a></p></td>

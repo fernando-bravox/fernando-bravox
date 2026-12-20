@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Full-stack developer · fernando-bravox</title>
+    <title>Fernando Bravo · Freelance full-stack developer</title>
     <style>
       * {
         box-sizing: border-box;
@@ -281,6 +281,12 @@
           transition: none !important;
         }
       }
+      header b span {display:inline-grid;place-items:center;width:36px;height:36px;background:#ccfa8b;color:#101712;border-radius:10px;margin-right:7px;font-size:16px;letter-spacing:-1px}
+      h1 {text-wrap:balance;font-size:clamp(42px,6.55vw,80px)}
+      details {max-width:740px;margin-top:16px}
+      summary {cursor:pointer;color:#ccfa8b;font-weight:600;font-size:15px}
+      details p {margin-top:12px;font-size:16px}
+      @media(max-width:540px){header b span{width:28px;height:28px;font-size:13px;margin-right:3px}h1{font-size:clamp(37px,10.8vw,50px)}}
     </style>
   </head>
   <body>
@@ -298,6 +304,7 @@
       <small id="eyebrow"></small>
       <h1></h1>
       <p id="intro"></p>
+      <details><summary id="about"></summary><p id="bio"></p></details>
     </section>
     <div class="controls">
       <div class="filters"></div>
@@ -449,7 +456,7 @@
         document.documentElement.lang = lang;
         document.title =
           t("Freelance full-stack developer", "Desarrollador full stack freelance") +
-          " · fernando-bravox";
+          " · Fernando Bravo";
         document
           .querySelectorAll("button[lang]")
           .forEach((b) =>
@@ -461,13 +468,15 @@
         );
         $("h1").innerHTML =
           t(
-            "Payments, education<br>& operations",
-            "Pagos, educación<br>y operaciones",
+            "Hi, I’m Fernando Bravo",
+            "Hola, soy Fernando Bravo",
           ) + "<span>.</span>";
         $("#intro").textContent = t(
-          "I build web applications for schools and operations teams. Explore ten projects, from a student wallet to a fleet inspection system, each with its own repository.",
-          "Desarrollo aplicaciones web para instituciones educativas y equipos de operaciones. Explora diez proyectos, desde una billetera escolar hasta un sistema de inspección vehicular, cada uno con su propio repositorio.",
+          "I build web apps for schools and operations teams. I like working through the details, like how to prevent a duplicate charge or keep a vehicle’s inspection history intact.",
+          "Desarrollo aplicaciones web para instituciones educativas y equipos de operaciones. Me gusta resolver detalles que importan en el día a día, como evitar un cobro duplicado o conservar el historial de inspecciones de un vehículo.",
         );
+        $("#about").textContent=t("About me", "Sobre mí");
+        $("#bio").textContent=t("I started building apps at university to keep track of classes and assignments. Today I work on both sides of the screen, from the forms a team uses to the APIs and databases behind them.", "Empecé a desarrollar aplicaciones en la universidad para organizar clases y tareas. Hoy me encargo de todo el proceso, desde los formularios que usa un equipo hasta las API y las bases de datos que los hacen funcionar.");
         const labels = {
           all: t("All", "Todos"),
           payments: t("Payments", "Pagos"),
@@ -495,13 +504,10 @@
               (p.group === "campus" ? "showcase/" : "") +
               "preview.jpg?v=4";
             const title = t(p.en, p.es);
-            return `<article style="--accent:${p.color}"><a class="shot" href="${p.key}.html" aria-label="${t("Open", "Abrir")} ${p.name}"><img src="${img}" alt="${p.name} · ${title}"></a><div class="body"><small>${String(projects.indexOf(p) + 1).padStart(2, "0")} / ${title.toUpperCase()}</small><h2>${p.name}</h2><p>${t(p.desc, p.des)}</p><div class="tech">${t(p.stack, p.stack.replace("Firebase emulator", "Emulador de Firebase"))}</div><div class="links"><a class="launch" href="${p.key}.html">${t("Open application", "Abrir aplicación")} ↗</a><a href="${repo}">${t("Source code", "Ver código")} ↗</a><a href="${repo}/archive/refs/heads/main.zip" aria-label="${t("Download","Descargar")} ${p.name} ZIP">ZIP ↓</a></div></div></article>`;
+            return `<article style="--accent:${p.color}"><a class="shot" href="${p.key}.html" aria-label="${t("Open", "Abrir")} ${p.name}"><img src="${img}" alt="${p.name} · ${title}"></a><div class="body"><small>${String(projects.indexOf(p) + 1).padStart(2, "0")} / ${title.toUpperCase()}</small><h2>${p.name}</h2><p>${t(p.desc, p.des)}</p><div class="tech">${t(p.stack, p.stack.replace("Firebase emulator", "Emulador de Firebase"))}</div><div class="links"><a class="launch" href="${p.key}.html">${t("Open application", "Abrir aplicación")} ↗</a><a href="${repo}">${t("Source code", "Ver código")} ↗</a></div></div></article>`;
           })
           .join("");
-        $("footer p").textContent = t(
-          "Open an application to use a device account or explore as a guest. To run the server with SQLite, download its ZIP, extract it and run node platform/server.mjs from the project folder using Node.js 24.",
-          "Puedes crear una cuenta local en el navegador o entrar como invitado. Para usar el servidor con SQLite, descarga el ZIP, descomprímelo y ejecuta node platform/server.mjs en la carpeta del proyecto con Node.js 24.",
-        );
+        $("footer p").textContent = t("Fernando Bravo · Freelance full-stack developer", "Fernando Bravo · Desarrollador full stack freelance");
       }
       function restore() {
         try {

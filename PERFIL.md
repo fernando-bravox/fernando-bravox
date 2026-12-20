@@ -2,13 +2,13 @@
 
 [English](https://github.com/fernando-bravox/fernando-bravox/blob/main/README.md) · [Español](https://github.com/fernando-bravox/fernando-bravox/blob/main/PERFIL.md)
 
-Desarrollo aplicaciones para instituciones educativas y equipos de operaciones. Mis proyectos abarcan pagos escolares, compras y mantenimiento de equipos.
+Empecé a desarrollar aplicaciones en la universidad para organizar clases y tareas. Hoy me encargo de todo el proceso, desde los formularios que usa un equipo hasta las API y las bases de datos que los hacen funcionar.
 
 **Node.js · Next.js · React · PHP · JavaScript · PostgreSQL · MySQL · Firebase**
 
 ## [Abrir el portafolio interactivo ↗](https://fernando-bravox.github.io/fernando-bravox/)
 
-Cada aplicación permite crear una cuenta en este navegador o entrar como invitado. Para ejecutarla con cuentas en servidor y una base SQLite propia, descarga su repositorio, descomprime el ZIP y ejecuta `node platform/server.mjs` con Node.js 24.
+Si quieres conocer mi trabajo, puedes empezar por [**Folio**](https://fernando-bravox.github.io/fernando-bravox/folio.html) para ver cómo gestiono la facturación escolar o por [**Axle**](https://fernando-bravox.github.io/fernando-bravox/axle.html) para explorar el seguimiento de una flota.
 
 <table>
 <tr><td width="50%" valign="top"><a href="https://fernando-bravox.github.io/fernando-bravox/folio.html"><img width="100%" alt="Folio" src="https://raw.githubusercontent.com/fernando-bravox/folio-tuition-billing/main/preview.jpg?v=4"></a><h3>Folio · Facturación escolar</h3><p>Emite facturas escolares, consulta recibos y divide los saldos pendientes en cuotas mensuales.</p><p><sub>Next.js · Node.js · PostgreSQL</sub></p><p><a href="https://fernando-bravox.github.io/fernando-bravox/folio.html">Abrir aplicación ↗</a> · <a href="https://github.com/fernando-bravox/folio-tuition-billing">Repositorio</a></p></td>
