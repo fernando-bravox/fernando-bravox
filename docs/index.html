@@ -197,7 +197,7 @@
         border-top: 1px solid #323c36;
         padding-top: 18px;
       }
-      .demo {
+      .launch {
         background: var(--accent);
         color: #151916;
         padding: 11px 16px;
@@ -284,7 +284,7 @@
   </head>
   <body>
     <header>
-      <b><span>⌘</span> fernando-bravox</b>
+      <b><span>FB</span> Fernando Bravo</b>
       <nav>
         <a href="https://github.com/fernando-bravox">GitHub ↗</a>
         <div class="languages">
@@ -316,8 +316,8 @@
           group: "payments",
           en: "Tuition billing",
           es: "Facturación escolar",
-          desc: "Issue an invoice, top up the account and settle the fee. A paid invoice can’t be charged twice.",
-          des: "Emite una factura, recarga la cuenta y paga la cuota. El sistema evita un segundo cobro.",
+          desc: "Draft and issue school invoices, apply credit and track outstanding fees without charging twice.",
+          des: "Crea borradores, emite facturas y aplica el saldo escolar sin duplicar cobros.",
           stack: "Next.js · Node.js · PostgreSQL",
           color: "#c5b0ff",
           repo: "folio-tuition-billing",
@@ -329,8 +329,8 @@
           group: "payments",
           en: "School wallet",
           es: "Billetera escolar",
-          desc: "Follow each debit through the ledger, check available credit and refund a purchase once.",
-          des: "Consulta el saldo, revisa cada movimiento y devuelve una compra una sola vez.",
+          desc: "Save frequent payments, track wallet activity and refund a purchase with a separate credit.",
+          des: "Guarda pagos frecuentes, consulta movimientos y registra devoluciones sin borrar el pago original.",
           stack: "React · Node.js · PostgreSQL",
           color: "#ccfb79",
           repo: "pico-school-wallet",
@@ -342,8 +342,8 @@
           group: "payments",
           en: "Payment reconciliation",
           es: "Conciliación de pagos",
-          desc: "Compare invoices with gateway records. Find duplicates and missing payments, then export the report.",
-          des: "Compara facturas con la pasarela de pago, identifica duplicados y faltantes y exporta el informe.",
+          desc: "Save batches and compare gateway records against paid invoices. Export only the exceptions.",
+          des: "Guarda lotes, compara la pasarela con las facturas pagadas y exporta solo las diferencias.",
           stack: "Next.js · Node.js · PostgreSQL",
           color: "#80e4ef",
           repo: "tally-reconciliation",
@@ -355,8 +355,8 @@
           group: "campus",
           en: "Class attendance",
           es: "Asistencia académica",
-          desc: "Manage a class roster, record attendance by date and export a session for review.",
-          des: "Gestiona estudiantes, registra la asistencia por fecha y exporta el reporte de cada clase.",
+          desc: "Manage class rosters, mark daily attendance and export a report for each session.",
+          des: "Gestiona las listas por materia, registra la asistencia diaria y exporta el reporte de cada clase.",
           stack: "React · Express · JavaScript",
           color: "#97bbff",
           repo: "AsistPoch",
@@ -368,8 +368,8 @@
           group: "operations",
           en: "Procurement",
           es: "Compras y requisiciones",
-          desc: "Review costs before approval. See a purchase order appear as soon as a request is approved.",
-          des: "Revisa los costos antes de aprobar una requisición y consulta la orden de compra generada.",
+          desc: "Edit pending requests, review department costs and turn approvals into purchase orders.",
+          des: "Edita requisiciones pendientes, revisa costos por área y convierte aprobaciones en órdenes de compra.",
           stack: "PHP · MySQL · JavaScript",
           color: "#b5b5ff",
           repo: "supply-procurement",
@@ -381,8 +381,8 @@
           group: "operations",
           en: "Incident response",
           es: "Gestión de incidentes",
-          desc: "Route an incident to a team, document the investigation and reopen a case when a fix fails.",
-          des: "Asigna un equipo, documenta la investigación y reabre el caso si la falla persiste.",
+          desc: "Prioritize incidents, assign teams and follow each case from investigation to resolution.",
+          des: "Prioriza incidentes, asigna equipos y sigue cada caso desde la investigación hasta su resolución.",
           stack: "React · Node.js · PostgreSQL",
           color: "#ffac85",
           repo: "relay-incident-response",
@@ -394,8 +394,8 @@
           group: "operations",
           en: "Maintenance orders",
           es: "Órdenes de mantenimiento",
-          desc: "Move repairs from diagnosis to closure and review each asset’s work history.",
-          des: "Registra el diagnóstico y el cierre de una reparación y revisa el historial de cada equipo.",
+          desc: "Plan equipment repairs, record the diagnosis and close each order with a service note.",
+          des: "Planifica reparaciones, registra el diagnóstico y cierra cada orden con su informe de trabajo.",
           stack: "PHP · Firebase emulator · REST",
           color: "#6ae0bb",
           repo: "shift-maintenance",
@@ -407,8 +407,8 @@
           group: "campus",
           en: "Study planner",
           es: "Agenda de estudio",
-          desc: "Schedule assignments, change due dates and track weekly progress by course.",
-          des: "Agenda tareas, cambia las fechas de entrega y consulta el avance semanal por materia.",
+          desc: "Reschedule tasks, track progress by course and export your weekly calendar.",
+          des: "Reprograma tareas, revisa el avance por materia y exporta la agenda semanal.",
           stack: "React Native · Expo · JavaScript",
           color: "#dcbfff",
           repo: "StudyUTPLv2",
@@ -420,8 +420,8 @@
           group: "operations",
           en: "Fleet inspections",
           es: "Inspección de flota",
-          desc: "Register vehicles and check brakes, tires and lights before releasing a unit for dispatch.",
-          des: "Registra vehículos y verifica frenos, neumáticos y luces antes de habilitar una unidad.",
+          desc: "Register vehicles, review inspection history and flag units that fail safety checks.",
+          des: "Registra vehículos, revisa el historial e identifica unidades que no superan la inspección.",
           stack: "Next.js · Node.js · PostgreSQL",
           color: "#ffda6e",
           repo: "axle-fleet-inspections",
@@ -433,8 +433,8 @@
           group: "campus",
           en: "Discussion forum",
           es: "Foro estudiantil",
-          desc: "Start a discussion, search by topic and vote on useful posts from the community.",
-          des: "Publica un tema, busca conversaciones y vota por las publicaciones más útiles.",
+          desc: "Write and edit discussion topics, vote on useful posts and follow replies by category.",
+          des: "Publica y edita temas, vota por aportes útiles y consulta respuestas por categoría.",
           stack: "Vue · Socket.IO · JavaScript",
           color: "#96dfac",
           repo: "-Vue_Foro_B_Socketio_Mongodb",
@@ -447,7 +447,7 @@
       function render() {
         document.documentElement.lang = lang;
         document.title =
-          t("Full-stack developer", "Desarrollador full stack") +
+          t("Freelance full-stack developer", "Desarrollador full stack freelance") +
           " · fernando-bravox";
         document
           .querySelectorAll("button[lang]")
@@ -455,17 +455,17 @@
             b.setAttribute("aria-pressed", String(b.lang === lang)),
           );
         $("#eyebrow").textContent = t(
-          "FULL-STACK DEVELOPER / SELECTED WORK",
-          "DESARROLLADOR FULL STACK / PROYECTOS",
+          "FREELANCE FULL-STACK DEVELOPER",
+          "DESARROLLADOR FULL STACK FREELANCE",
         );
         $("h1").innerHTML =
           t(
-            "Payments, schools<br>& operations",
+            "Payments, education<br>& operations",
             "Pagos, educación<br>y operaciones",
           ) + "<span>.</span>";
         $("#intro").textContent = t(
-          "I build tools for everyday decisions, from matching a school payment to clearing a vehicle for dispatch. Try each project or explore its code.",
-          "Desarrollo aplicaciones para conciliar pagos escolares, gestionar clases y controlar operaciones. Prueba cada proyecto o revisa su código.",
+          "I build web applications for schools and operations teams. Explore ten projects, from a student wallet to a fleet inspection system, each with its own repository.",
+          "Desarrollo aplicaciones web para instituciones educativas y equipos de operaciones. Explora diez proyectos, desde una billetera escolar hasta un sistema de inspección vehicular, cada uno con su propio repositorio.",
         );
         const labels = {
           all: t("All", "Todos"),
@@ -492,14 +492,14 @@
               p.repo +
               "/main/" +
               (p.group === "campus" ? "showcase/" : "") +
-              "preview.jpg";
+              "preview.jpg?v=3";
             const title = t(p.en, p.es);
-            return `<article style="--accent:${p.color}"><a class="shot" href="${p.key}.html" aria-label="${t("Open", "Abrir")} ${p.name}"><img src="${img}" alt="${p.name} · ${title}"></a><div class="body"><small>${String(projects.indexOf(p) + 1).padStart(2, "0")} / ${title.toUpperCase()}</small><h2>${p.name}</h2><p>${t(p.desc, p.des)}</p><div class="tech">${t(p.stack, p.stack.replace("Firebase emulator", "Emulador de Firebase"))}</div><div class="links"><a class="demo" href="${p.key}.html">${t("Open demo", "Abrir demo")} ↗</a><a href="${repo}">${t("Source code", "Ver código")} ↗</a></div></div></article>`;
+            return `<article style="--accent:${p.color}"><a class="shot" href="${p.key}.html" aria-label="${t("Open", "Abrir")} ${p.name}"><img src="${img}" alt="${p.name} · ${title}"></a><div class="body"><small>${String(projects.indexOf(p) + 1).padStart(2, "0")} / ${title.toUpperCase()}</small><h2>${p.name}</h2><p>${t(p.desc, p.des)}</p><div class="tech">${t(p.stack, p.stack.replace("Firebase emulator", "Emulador de Firebase"))}</div><div class="links"><a class="launch" href="${p.key}.html">${t("Open application", "Abrir aplicación")} ↗</a><a href="${repo}">${t("Source code", "Ver código")} ↗</a></div></div></article>`;
           })
           .join("");
         $("footer p").textContent = t(
-          "The demos use fictional data stored in this browser. Each repository includes its own source code. The three campus projects have standalone web editions alongside their original applications.",
-          "Las demos guardan datos ficticios en este navegador. Cada proyecto tiene su propio repositorio. Los tres proyectos educativos incluyen una versión web independiente junto a la aplicación original.",
+          "The applications use sample data stored in your browser. The repositories include source code and setup instructions.",
+          "Las aplicaciones guardan datos de ejemplo en tu navegador. Cada repositorio incluye el código y las instrucciones para ejecutarlo.",
         );
       }
       function restore() {
@@ -530,3 +530,4 @@
     </script>
   </body>
 </html>
+

@@ -508,7 +508,7 @@
           font-size: 14px;
         }
       }
-    </style>
+    [data-edit],[data-delete]{font-size:12px;padding:4px 8px;margin-top:5px} [data-delete]{color:#b13a43}</style>
   </head>
   <body class="asist">
     <header>
@@ -582,8 +582,8 @@
         $("nav a").textContent = t("Portfolio", "Portafolio") + " ↗";
         $("main").innerHTML = html;
         $("footer").textContent = t(
-          "Interactive demo · Fictional records saved in this browser",
-          "Demo interactiva · Registros ficticios guardados en este navegador",
+          "Sample data · Saved in this browser",
+          "Datos de ejemplo · Guardados en este navegador",
         );
       }
       function ring(n) {
@@ -665,10 +665,11 @@
       let course = 0,
         date = dateKey(),
         filter = 0;
-      const session = () => course + "-" + date;
+      let editing=null;
+ const session = () => course + "-" + date;
       const marks = () =>
         data.sessions[session()] ??
-        (date === dateKey() ? [1, 1, 2, 1, 3, 0] : []);
+        (date === dateKey() ? [1, 1, 2, 1, 3, 0].slice(0,data.rosters[course].length) : []);
       function update(i, v) {
         const arr = [...marks()];
         arr[i] = v;
@@ -685,7 +686,7 @@
           ];
         const m = marks(),
           count = (j) => names.filter((_, i) => (m[i] || 0) === j).length;
-        const pct = Math.round((100 * (count(1) + count(2))) / names.length);
+        const pct = Math.round((100 * (count(1) + count(2))) / Math.max(1,names.length));
         frame(`<section><div><small>${t("FACULTY / ATTENDANCE", "DOCENCIA / ASISTENCIA")}</small><h1>${t("Class register", "Registro de clase")}</h1><p>${dateLabel(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div><div class="controls"><select aria-label="${t("Course", "Materia")}" id="course">${courses.map((c, i) => `<option value="${i}" ${i === course ? "selected" : ""}>${local(c)}</option>`).join("")}</select><input id="day" type="date" aria-label="${t("Session date", "Fecha de clase")}" value="${date}"></div></section>
  <div class="layout"><article><div class="flex"><h2>${t("Students", "Estudiantes")} · ${names.length}</h2><button class="soft" id="all">${t("Mark remaining present", "Marcar pendientes como presentes")}</button></div>
  <div class="row"><select id="filter" aria-label="${t("Status", "Estado")}">${[t("All statuses", "Todos los estados"), ...status].map((s, i) => `<option value="${i}" ${filter === i ? "selected" : ""}>${s}</option>`).join("")}</select><button id="export">${t("Export CSV", "Exportar CSV")}</button></div>
@@ -694,7 +695,7 @@
      .map((name, i) =>
        filter && filter !== 1 + (m[i] || 0)
          ? ""
-         : `<div class="row">${avatar(name)}<div class="grow"><b>${esc(name)}</b><p>ST-${course + 1}${String(i + 1).padStart(3, "0")} · ${status[m[i] || 0]}</p></div><div class="actions">${status
+         : `<div class="row">${avatar(name)}<div class="grow"><b>${esc(name)}</b><p>ST-${course + 1}${String(i + 1).padStart(3, "0")} · ${status[m[i] || 0]}</p><button data-edit="${i}">${t("Edit","Editar")}</button> <button data-delete="${i}">${t("Delete","Eliminar")}</button></div><div class="actions">${status
              .slice(1)
              .map(
                (v, j) =>
@@ -706,10 +707,10 @@
    '<p class="empty">' + t("No matching students", "Sin coincidencias") + "</p>"
  }</article>
  <div><div class="hero"><div><small>${t("ATTENDING", "ASISTENTES")}</small><strong>${count(1) + count(2)} / ${names.length}</strong><p>${t("Includes late arrivals", "Incluye atrasos")}</p></div>${ring(pct)}</div>
- <div class="stack"><aside><h2>${t("Session summary", "Resumen de clase")}</h2>${[1, 2, 3, 0].map((j) => `<div class="flex" style="margin-top:14px"><p>${status[j]}</p><b>${count(j)}</b></div><div class="bar" style="margin-bottom:0"><div style="width:${(100 * count(j)) / names.length}%;background:${["#a6b4cd", "#2357d8", "#e3ad42", "#dd6b68"][j]}"></div></div>`).join("")}</aside>
- <form><label>${t("Add a student", "Agregar estudiante")}<input name="student" required maxlength="60" placeholder="${t("Full name", "Nombre completo")}"></label><button class="primary">${t("Add to class", "Agregar a la clase")}</button></form></div></div></div>`);
+ <div class="stack"><aside><h2>${t("Session summary", "Resumen de clase")}</h2>${[1, 2, 3, 0].map((j) => `<div class="flex" style="margin-top:14px"><p>${status[j]}</p><b>${count(j)}</b></div><div class="bar" style="margin-bottom:0"><div style="width:${(100 * count(j)) / Math.max(1,names.length)}%;background:${["#a6b4cd", "#2357d8", "#e3ad42", "#dd6b68"][j]}"></div></div>`).join("")}</aside>
+ <form><label>${editing===null?t("Add a student","Agregar estudiante"):t("Edit student","Editar estudiante")}<input name="student" required maxlength="60" placeholder="${t("Full name", "Nombre completo")}"></label><button class="primary">${editing===null?t("Add to class","Agregar a la clase"):t("Save","Guardar")}</button>${editing===null?"":'<button type="button" id="cancel">'+t("Cancel","Cancelar")+'</button>'}</form></div></div></div>`);
         $("#course").onchange = (e) => {
-          course = +e.target.value;
+          editing=null;course = +e.target.value;
           filter = 0;
           render();
         };
@@ -752,11 +753,21 @@
               status[m[i] || 0],
             ]),
           ]);
+if(editing!==null){$("[name=student]").value=names[editing];$("#cancel").onclick=()=>{editing=null;render()}}
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editing=+b.dataset.edit;render();$("[name=student]").focus()})
+ document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{
+ if(!confirm(t("Remove this student and all of their attendance for this class?","¿Eliminar al estudiante y su asistencia de esta materia?")))return;
+ const i=+b.dataset.delete;
+ data.sessions[course+"-"+dateKey()]??=[1,1,2,1,3,0].slice(0,names.length);
+ for(const [key,list] of Object.entries(data.sessions))if(key.startsWith(course+"-"))list.splice(i,1);
+ names.splice(i,1);editing=null;save()
+ })
         $("form").onsubmit = (e) => {
           e.preventDefault();
           const name = e.target.student.value.trim();
           if (name) {
-            names.push(name);
+            if(editing===null)names.push(name);else names[editing]=name;
+ editing=null;
             filter = 0;
             save();
           }
